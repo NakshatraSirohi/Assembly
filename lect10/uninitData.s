@@ -1,4 +1,4 @@
-section .bss        ; Uninitialized data section
+section .bss        ; Uninitialized data section (Block Started by Symbol)
     num RESB 3      ; Reserve 3 bytes of memory (no initial value)
                     ; RESB = "reserve bytes" — unlike DB = "define bytes",
                     ; it does NOT generate data, it only allocates/reserves space.
@@ -12,7 +12,7 @@ global _start
 
 _start:
     ; In x86, writing directly like:
-    ;     mov [num], 1
+    ; mov [num], 1
     ; is ambiguous because the CPU does not know the intended size of the
     ; memory write (byte? word? dword?). Assembly requires explicit width.
 
